@@ -74,8 +74,9 @@ h2{line-height:1;font-size:clamp(38px,4.7vw,80px)}
 .hero .facts{display:flex;gap:10px 28px;flex-wrap:wrap;font-size:14px;padding-top:20px;border-top:1px solid var(--line);max-width:400px}
 .hero .shot{position:relative}
 .hero .shot img{position:absolute;top:0;right:0;height:116%;width:auto;max-width:none;transform-origin:70% 100%}
-.js .hero .shot img{opacity:0;transform:translateY(2.5%) scale(1.03);transition:transform 2.2s var(--ease),opacity 1.1s ease}
-.js .hero.seen .shot img{opacity:1;transform:none}
+/* she is on screen from the first paint and settles into place; a fade from nothing hid her from a slow phone for 2.2s */
+.js .hero .shot img{transform:translateY(2.5%) scale(1.03);transition:transform 2.2s var(--ease),opacity 1.1s ease}
+.js .hero.seen .shot img{transform:none}
 
 /* sections: one cream ground for the whole page, a hairline opens each section, body starts on the hero's seam */
 .sec{padding:clamp(76px,12vh,150px) calc(env(safe-area-inset-right) + var(--gut)) clamp(76px,12vh,150px) calc(env(safe-area-inset-left) + var(--gut))}
@@ -306,7 +307,7 @@ h2{line-height:1;font-size:clamp(38px,4.7vw,80px)}
 .hero .nav .bag{transition:color var(--t) ease}
 @media (min-width:768px){
   .hero .shot img.alt{display:block}
-  .js .hero.seen .shot img.off{opacity:0}
+  .js .hero .shot img.off{opacity:0}
   .hero.p2 .nav .bag{color:var(--cream)}
 }
 @media (max-width:767px){
@@ -349,7 +350,7 @@ h2{line-height:1;font-size:clamp(38px,4.7vw,80px)}
     <div class="acts rv"><a class="btn" href="#pieces">Shop the collection</a><a class="link" href="#pieces">New arrivals</a></div>
     <p class="facts rv" style="--d:.5s"><span>Waterproof</span><span>Tarnish free</span><span>19.3K on Instagram</span></p>
   </div>
-  <div class="shot"><img src="assets/a-model.webp" alt="A woman in a black top wearing Finery gold earrings" width="1300" height="1950" fetchpriority="high"></div>
+  <div class="shot"><img src="assets/a-model.webp" srcset="assets/a-model-800.webp 800w, assets/a-model.webp 1300w" sizes="(max-width:767px) 100vw, 60vw" alt="A woman in a black top wearing Finery gold earrings" width="1300" height="1950" fetchpriority="high"></div>
 </section>
 
 <div class="slate"><b>Frame 2. Shop by where you wear it</b><span>Smart feature. Choose the sea, the shower, the gym or every day. The photograph, the proof and the pieces all change.</span><i>Needs from Finery: a yes to which pieces sit under each place. The match is BB's pick.</i></div>
@@ -549,7 +550,7 @@ h2{line-height:1;font-size:clamp(38px,4.7vw,80px)}
   ];
   var by = {}; P.forEach(function(x){ by[x.id] = x; });
   var src = function(id){ return 'assets/p-' + id + '.webp'; };
-  var img = function(id, alt){ var i = new Image(); i.src = src(id); i.alt = alt || by[id].n; i.loading = 'lazy'; i.decoding = 'async'; return i; };
+  var img = function(id, alt){ var i = new Image(); i.loading = 'lazy'; i.decoding = 'async'; i.alt = alt || by[id].n; i.src = src(id); return i; };   // lazy is set before the address, or the fetch has already begun
   var radios = function(box, items, onPick){
     items.forEach(function(it, k){
       var b = el('button', it.cls || '', it.label); b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.k = it.k;
@@ -586,7 +587,10 @@ h2{line-height:1;font-size:clamp(38px,4.7vw,80px)}
     day:{w:'Every day.', img:'sable', pic:'assets/w-orange.webp', alt:'A woman in an orange top wearing a gold chain and rings', claim:'Tarnish free', line:'Minadi Sankalpa has worn her Huggies every day for a year and a half. They have not tarnished.', ids:['sable','split','strawberry'], btn:'Shop for every day'}
   };
   var wearPic = $('#wearPic');
-  Object.keys(WEAR).forEach(function(k){ var i = img(WEAR[k].img, WEAR[k].alt || by[WEAR[k].img].n); if (WEAR[k].pic) i.src = WEAR[k].pic; i.dataset.k = k; i.loading = 'eager'; wearPic.appendChild(i); });
+  // the four pictures wait for the hero: they are fetched once the page has loaded, so they never race her on a slow phone
+  Object.keys(WEAR).forEach(function(k){ var i = new Image(); i.decoding = 'async'; i.alt = WEAR[k].alt || by[WEAR[k].img].n; i.dataset.k = k; i.dataset.src = WEAR[k].pic || src(WEAR[k].img); wearPic.appendChild(i); });
+  var wearLoad = function(){ [].forEach.call(wearPic.children, function(i){ if (!i.getAttribute('src')) i.src = i.dataset.src; }); };
+  if (document.readyState === 'complete') wearLoad(); else addEventListener('load', wearLoad);
   function showWear(k){
     var d = WEAR[k];
     [].forEach.call(wearPic.children, function(i){ i.classList.toggle('on', i.dataset.k === k); });
