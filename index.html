@@ -37,7 +37,6 @@ h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.012em}
 h1{line-height:.98;font-size:clamp(46px,7.2vw,128px)}
 h2{line-height:1;font-size:clamp(38px,4.7vw,80px)}
 .sub{font-size:clamp(16px,1.25vw,19px);line-height:1.55;max-width:35ch}
-.lede{font-size:clamp(16px,1.2vw,18px);line-height:1.55;max-width:40ch;margin-top:22px}
 .acts{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;background:var(--olive);color:var(--cream);font-size:15px;font-weight:500;letter-spacing:.02em;border-radius:2px;transition:background .25s}
 .btn:hover{background:#2F290C}
@@ -117,16 +116,19 @@ h2{line-height:1;font-size:clamp(38px,4.7vw,80px)}
 .wear .claim{font-family:var(--serif);font-size:32px;line-height:1.05}
 .wear .btn{width:100%;padding:0 12px}
 
-/* 3. worn for */
-.worn .sortline{margin-top:30px;display:flex;flex-direction:column;gap:6px}
-.worn .rev{display:grid;grid-template-columns:230px minmax(0,1fr);gap:8px 30px;padding:28px 0;border-top:1px solid var(--line)}
-.worn .rev .fact{font-family:var(--serif);font-size:38px;line-height:1.02}
-.worn .rev .fact small{display:block;font-family:var(--sans);font-size:14px;line-height:1.4;margin-top:8px}
-.worn .rev blockquote{font-family:var(--serif);font-size:clamp(21px,1.75vw,27px);line-height:1.3}
-.worn .rev cite{display:block;font-family:var(--sans);font-style:normal;font-size:14px;margin-top:12px}
-.worn .rev:not(.first) .fact{font-size:26px}
-.worn .rev:not(.first) blockquote{font-size:19px}
-.worn .tail{border-top:1px solid var(--line);padding-top:22px;display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+/* 3. reviews: one set large, the rest in a row that moves. Cards are a hairline on the one ground, never a second off white */
+.worn .top{margin:0}
+.worn .top blockquote{font-family:var(--serif);font-size:clamp(30px,3.1vw,50px);line-height:1.12;letter-spacing:-.01em}
+.worn .who{display:block;font-size:17px;font-weight:500;margin-top:22px}
+.worn .revrow{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:clamp(48px,8vh,84px) calc(-1 * var(--gut)) 0 0;padding-right:var(--gut);scroll-padding-right:var(--gut)}
+.worn .revrow::-webkit-scrollbar{display:none}
+.worn .rc{flex:0 0 calc((100% - 72px) / 3.3);scroll-snap-align:start;margin:0;display:flex;flex-direction:column;gap:26px;border:1px solid var(--line);border-radius:2px;padding:28px 28px 24px}
+.worn .rc blockquote{font-family:var(--serif);font-size:clamp(21px,1.7vw,26px);line-height:1.26}
+.worn .rc .who{margin-top:auto;font-size:15px}
+.worn .tail{display:flex;align-items:center;gap:22px 30px;flex-wrap:wrap;margin-top:28px}
+.worn .step{display:flex;gap:26px;margin-right:auto}
+.worn .step button:disabled{opacity:.28;cursor:default}
+@media (min-width:768px) and (max-width:1100px){.worn .rc{flex-basis:calc((100% - 24px) / 2.2)}}
 
 /* 4. the pieces */
 .pieces .head{display:grid;grid-template-columns:calc(46vw - var(--gut)) minmax(0,1fr);align-items:end;margin-bottom:44px}
@@ -177,7 +179,7 @@ h2{line-height:1;font-size:clamp(38px,4.7vw,80px)}
 .namer .plate{display:flex;flex-direction:column;justify-content:center;min-height:clamp(260px,40vh,400px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
 .namer .set{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--gold);line-height:1.1;white-space:nowrap;font-size:150px;transform-origin:left center}
 .namer .set.ghost{opacity:.3}
-.namer .under{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.namer .under{margin-top:10px}
 .namer .acts{margin-top:26px}
 
 /* 8. as worn */
@@ -189,8 +191,7 @@ h2{line-height:1;font-size:clamp(38px,4.7vw,80px)}
 .looks .strip button:nth-child(4){aspect-ratio:1/.8}.looks .strip button:nth-child(5){aspect-ratio:1/1.3}.looks .strip button:nth-child(6){aspect-ratio:1/1.02}
 .looks .cap{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
 .looks .cap .nm{font-family:var(--serif);font-size:30px;line-height:1.1}
-.looks .foot{display:grid;grid-template-columns:calc(46vw - var(--gut)) minmax(0,1fr);margin-top:44px;align-items:start}
-.looks .foot p{font-family:var(--serif);font-size:clamp(24px,2.1vw,32px);line-height:1.2;max-width:18ch}
+.looks .foot{display:flex;justify-content:space-between;align-items:center;gap:20px 30px;flex-wrap:wrap;margin-top:44px}
 
 /* 9. before you order */
 .order details{border-top:1px solid var(--line)}
@@ -242,7 +243,6 @@ h2{line-height:1;font-size:clamp(38px,4.7vw,80px)}
   .sec{padding:64px calc(env(safe-area-inset-right) + 22px) 64px calc(env(safe-area-inset-left) + 22px);text-align:center}
   .split,.pieces .head,.looks .foot{display:block}
   .split>.lead{padding-right:0}
-  .lede{margin-left:auto;margin-right:auto}
   .opts{justify-content:center}
   .acts{justify-content:center}
   .rows li{text-align:left}
@@ -253,10 +253,13 @@ h2{line-height:1;font-size:clamp(38px,4.7vw,80px)}
   .wear .info{margin-top:22px;align-items:center}
   .wear .info .rows{width:100%}
 
-  .worn .sortline{align-items:center;margin-bottom:34px}
-  .worn .rev{display:block;padding:24px 0}
-  .worn .rev .fact{margin-bottom:12px}
-  .worn .tail{align-items:stretch}
+  .worn .top{margin-top:26px}
+  .worn .top blockquote{font-size:27px;line-height:1.16}
+  .worn .revrow{gap:10px;margin:40px -22px 0;padding:0 22px;scroll-padding:0}
+  .worn .rc{flex:0 0 80%;scroll-snap-align:center;padding:24px 20px 20px;gap:20px}
+  .worn .rc blockquote{font-size:21px}
+  .worn .step{display:none}
+  .worn .tail{flex-direction:column;align-items:stretch}
 
   .pieces .head{margin-bottom:26px}
   .pieces .head .side{justify-content:center;margin-top:20px}
@@ -283,13 +286,12 @@ h2{line-height:1;font-size:clamp(38px,4.7vw,80px)}
   .namer input{text-align:center}
   .namer .plate{min-height:210px;align-items:center}
   .namer .set{transform-origin:center}
-  .namer .under{grid-template-columns:1fr}
 
   .looks .strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px -22px 0;padding:0 22px;scrollbar-width:none;align-items:flex-start}
   .looks .strip::-webkit-scrollbar{display:none}
   .looks .strip button{flex:0 0 58%;scroll-snap-align:center}
   .looks .cap{justify-content:center}
-  .looks .foot p{max-width:none;margin-bottom:22px}
+  .looks .foot .ph{margin-top:22px}
 
   .order .rowsbox{margin-top:30px;text-align:left}
   .close .cols{margin-top:44px;text-align:left}
@@ -317,7 +319,6 @@ h2{line-height:1;font-size:clamp(38px,4.7vw,80px)}
   .looks .worn2 figure{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;gap:0}
   .looks .worn2 figcaption{padding-bottom:0;align-self:start;align-items:center}
   .looks .worn2 img{width:100%;height:auto}
-  .looks .foot>div{align-items:center!important}
   .looks .foot .acts{justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){
@@ -337,7 +338,7 @@ h2{line-height:1;font-size:clamp(38px,4.7vw,80px)}
 </header>
 <p class="live" id="live" aria-live="polite"></p>
 
-<div class="slate"><b>Frame 1. Hero</b><span>The model only, cut out of her photograph and standing on the same cream as the words. One ground, no seam and no flat lay block.</span><i>Needs from Finery: a yes to the sea line, since only a customer review backs salt water today.</i></div>
+<div class="slate"><b>Frame 1. Hero</b><span>The model cut out onto the one cream ground.</span><i>Needs from Finery: a yes to the sea line. Only a review backs it today.</i></div>
 <section class="hero" id="hero" aria-label="Hero">
   <header class="nav">
     <a class="brand" href="#hero"><img src="assets/logo.png" alt="Finery" width="491" height="263"></a>
@@ -354,7 +355,7 @@ h2{line-height:1;font-size:clamp(38px,4.7vw,80px)}
   <div class="shot"><img src="assets/a-model.webp" srcset="assets/a-model-800.webp 800w, assets/a-model.webp 1300w" sizes="(max-width:767px) 100vw, 60vw" alt="A woman in a black top wearing Finery gold earrings" width="1300" height="1950" fetchpriority="high"></div>
 </section>
 
-<div class="slate"><b>Frame 2. Shop by where you wear it</b><span>Smart feature. Choose the sea, the shower, the gym or every day. The photograph, the proof and the pieces all change.</span><i>Needs from Finery: a yes to which pieces sit under each place. The match is BB's pick.</i></div>
+<div class="slate"><b>Frame 2. Shop by where you wear it</b><span>Smart feature. Choose a place and the photograph, the claim and the pieces change.</span><i>Needs from Finery: a yes to the pieces under each place.</i></div>
 <section class="sec rule wear" id="wear" aria-label="Where will you wear it">
   <div class="split">
     <div class="lead">
@@ -365,7 +366,6 @@ h2{line-height:1;font-size:clamp(38px,4.7vw,80px)}
       <div class="pic wipe" id="wearPic"></div>
       <div class="info rv" aria-live="polite">
         <p class="claim" id="wearClaim"></p>
-        <p id="wearLine"></p>
         <ul class="rows" id="wearRows"></ul>
         <a class="btn" href="#pieces" id="wearBtn"></a>
       </div>
@@ -373,28 +373,34 @@ h2{line-height:1;font-size:clamp(38px,4.7vw,80px)}
   </div>
 </section>
 
-<div class="slate"><b>Frame 3. Worn for</b><span>Smart feature. Three real reviews from finery.lk, sorted by what the buyer wants to know. The longest wear leads by default.</span><i>Needs from Finery: how long each reviewer has worn the piece. Only one review says so today.</i></div>
+<div class="slate"><b>Frame 3. Reviews</b><span>Eight real reviews. Three are named, from finery.lk. Five are customer messages from Finery's Instagram Reviews highlight, which shows no names.</span><i>Needs from Finery: a yes to quote the messages and more named reviews.</i></div>
 <section class="sec rule worn" id="worn" aria-label="Reviews">
   <div class="split">
     <div class="lead">
       <h2><span class="ln"><span>A year and a half.</span></span><span class="ln"><span>Still gold.</span></span></h2>
-      <p class="lede rv">Three customers in their own words. Put first the one that answers your question.</p>
-      <div class="sortline rv" style="--d:.4s">
-        <span class="small" id="sortLbl">Show first</span>
-        <div class="opts" role="radiogroup" aria-labelledby="sortLbl" id="sortOpts"></div>
-      </div>
     </div>
-    <div class="rv" style="--d:.35s">
-      <div id="revs" aria-live="polite"></div>
-      <div class="tail">
-        <span class="ph">Placeholder. More reviews go here once Finery sends each one with how long the piece has been worn.</span>
-        <a class="btn" href="#pieces">Shop the Huggies</a>
-      </div>
-    </div>
+    <figure class="top rv" style="--d:.3s">
+      <blockquote>“I’ve been wearing the Huggies I bought every day for a year and a half and they haven’t tarnished at all!”</blockquote>
+      <figcaption class="who">Minadi Sankalpa</figcaption>
+    </figure>
+  </div>
+  <div class="revrow rv" id="revs" role="group" aria-label="More reviews" tabindex="0" style="--d:.45s">
+    <figure class="rc"><blockquote>“As someone who’s always surfing and spending time by the beach down south, I wanted jewellery that could handle the sea and daily wear. Finery turned out to be exactly what I was looking for.”</blockquote><figcaption class="who">Maria Cordova</figcaption></figure>
+    <figure class="rc"><blockquote>“I have ordered multiple times from Finery and each time I’m impressed by how durable and high quality the pieces are!”</blockquote><figcaption class="who">Shanelle Rodrigo</figcaption></figure>
+    <figure class="rc" data-msg><blockquote>“I wore the necklaces on a long trip we went swimming in the ocean and they didn’t tarnish.”</blockquote><figcaption class="who">Customer message</figcaption></figure>
+    <figure class="rc" data-msg><blockquote>“Have a few things from you and the quality is really great! Travelled with it and everything and it’s still as good as when I first got it.”</blockquote><figcaption class="who">Customer message</figcaption></figure>
+    <figure class="rc" data-msg><blockquote>“I must say the quality of the products compared to other online purchases I’ve done is absolutely amazing.”</blockquote><figcaption class="who">Customer message</figcaption></figure>
+    <figure class="rc" data-msg><blockquote>“I went for an event with the hoops and everyone was complimenting me! I gave the name of the page.”</blockquote><figcaption class="who">Customer message</figcaption></figure>
+    <figure class="rc" data-msg><blockquote>“My girlfriend loved the chain. Will be purchasing more.”</blockquote><figcaption class="who">Customer message</figcaption></figure>
+  </div>
+  <div class="tail rv" style="--d:.45s">
+    <div class="step"><button class="txt" type="button" id="revBack" aria-controls="revs">Back</button><button class="txt" type="button" id="revNext" aria-controls="revs">Next</button></div>
+    <span class="ph">Placeholder. More reviews, from Finery.</span>
+    <a class="btn" href="#pieces">Shop the Huggies</a>
   </div>
 </section>
 
-<div class="slate"><b>Frame 4. The pieces</b><span>Fourteen real pieces with Finery's own photographs and prices. The line of words filters the shelf and Add to bag counts in the bar.</span><i>Needs from Finery: the full shop list, so the shelf reads the live shop on the real site.</i></div>
+<div class="slate"><b>Frame 4. The pieces</b><span>Fourteen real pieces with Finery's own photographs and prices. The words filter the shelf.</span><i>Needs from Finery: the full shop list.</i></div>
 <section class="sec rule pieces" id="pieces" aria-label="The pieces">
   <div class="head">
     <h2><span class="ln"><span>The pieces.</span></span></h2>
@@ -406,12 +412,11 @@ h2{line-height:1;font-size:clamp(38px,4.7vw,80px)}
   <div class="grid rv" id="grid" style="--d:.35s"></div>
 </section>
 
-<div class="slate"><b>Frame 5. Build your stack</b><span>Smart feature. Pick up to four pieces. Their photographs sit side by side and the total adds itself up in rupees.</span><i>Needs from Finery: the delivery charge, any offer for buying a set and the WhatsApp number.</i></div>
+<div class="slate"><b>Frame 5. Build your stack</b><span>Smart feature. Pick up to four pieces and the total adds itself up.</span><i>Needs from Finery: the delivery charge and the WhatsApp number.</i></div>
 <section class="sec rule stack" id="stack" aria-label="Build your stack">
   <div class="split">
     <div class="lead">
       <h2><span class="ln"><span>Build</span></span><span class="ln"><span>your stack.</span></span></h2>
-      <p class="lede rv">Pick up to four pieces. They sit together on the tray and the total keeps count.</p>
       <div class="slots rv" id="slots" style="--d:.4s"></div>
       <p class="small rv" id="stackNote" style="--d:.4s;margin-top:14px" aria-live="polite"></p>
     </div>
@@ -421,21 +426,20 @@ h2{line-height:1;font-size:clamp(38px,4.7vw,80px)}
         <ul class="rows" id="stackRows"></ul>
         <div class="total"><span>Total</span><span class="sum price" id="stackSum" aria-live="polite"></span></div>
         <div class="after">
-          <span class="ph">Placeholder. Delivery is added at checkout. Finery to confirm the charge and any set offer.</span>
+          <span class="ph">Placeholder. Delivery charge, from Finery.</span>
           <div class="acts"><button class="btn" id="stackAdd">Add the stack to bag</button><a class="link" id="stackWa" target="_blank" rel="noopener">Send it on WhatsApp</a></div>
-          <span class="ph wa">Placeholder. Finery's WhatsApp number is not in yet. Until it is, this opens WhatsApp with the message written and nobody chosen to send it to.</span>
+          <span class="ph wa">Placeholder. Finery's WhatsApp number is not in yet.</span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="slate"><b>Frame 6. Gift finder</b><span>Smart feature. Set a budget in rupees and a kind. The page names one piece and says why, then lists the rest that fit.</span><i>Needs from Finery: the gift box, its price and what comes in it.</i></div>
+<div class="slate"><b>Frame 6. Gift finder</b><span>Smart feature. Set a budget and a kind. The page names one piece.</span><i>Needs from Finery: the gift box and its price.</i></div>
 <section class="sec rule gift" id="gift" aria-label="Gift finder">
   <div class="split">
     <div class="lead">
       <h2><span class="ln"><span>A gift,</span></span><span class="ln"><span>by budget.</span></span></h2>
-      <p class="lede rv">Say what you want to spend. We name one piece and tell you why.</p>
       <div class="ctl rv" style="--d:.4s">
         <div class="opts" role="radiogroup" aria-label="What kind" id="giftKind"></div>
         <div>
@@ -443,19 +447,18 @@ h2{line-height:1;font-size:clamp(38px,4.7vw,80px)}
           <div class="fig price" id="giftFig"></div>
           <input type="range" id="giftRange" min="2200" max="4000" step="100" value="3000">
         </div>
-        <span class="ph">Placeholder. Gift box: Finery to confirm the price and what comes in it.</span>
+        <span class="ph">Placeholder. Gift box and its price, from Finery.</span>
       </div>
     </div>
     <div class="out rv" id="giftOut" style="--d:.35s" aria-live="polite"></div>
   </div>
 </section>
 
-<div class="slate"><b>Frame 7. Your name in gold</b><span>Smart feature. Type a name and it is set live. The WhatsApp message carries the name.</span><i>Needs from Finery: its real letter style, the letter limit, the price and one photograph of a finished name necklace.</i></div>
+<div class="slate"><b>Frame 7. Your name in gold</b><span>Smart feature. Type a name and it is set live.</span><i>Needs from Finery: its letter style and price, with one photograph of a finished necklace.</i></div>
 <section class="sec rule namer" id="namer" aria-label="Name necklace">
   <div class="split">
     <div class="lead">
       <h2><span class="ln"><span>Your name,</span></span><span class="ln"><span>in gold.</span></span></h2>
-      <p class="lede rv">Type it and see it set. Send it over and it becomes a necklace.</p>
       <div class="field rv" style="--d:.4s">
         <label class="small" for="nameIn">Name</label>
         <input id="nameIn" type="text" maxlength="10" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Type a name">
@@ -465,54 +468,50 @@ h2{line-height:1;font-size:clamp(38px,4.7vw,80px)}
     <div class="rv" style="--d:.35s">
       <div class="plate" id="plate"><div class="set ghost" id="nameSet">Your name</div></div>
       <div class="under">
-        <span class="ph">Placeholder. Set in this page's typeface. Finery's own letter style, letter limit and price replace it.</span>
-        <span class="ph">Photograph needed. One finished Finery name necklace, worn.</span>
+        <span class="ph">Placeholder. Finery's own lettering and price, with a photograph.</span>
       </div>
-      <div class="acts"><a class="btn" id="nameWa" target="_blank" rel="noopener">Ask for this name on WhatsApp</a></div>
-      <span class="ph wa">Placeholder. Finery's WhatsApp number is not in yet. Until it is, this opens WhatsApp with the message written and nobody chosen to send it to.</span>
+      <div class="acts"><a class="btn" id="nameWa" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
+      <span class="ph wa">Placeholder. Finery's WhatsApp number is not in yet.</span>
     </div>
   </div>
 </section>
 
-<div class="slate"><b>Frame 8. As worn</b><span>Finery's own worn photographs. Tap one and the line under the strip names the piece and its price. Under it two studio portraits stand cut out on the cream.</span><i>Needs from Finery: the three studio portraits pinned on Instagram. They were not downloaded.</i></div>
+<div class="slate"><b>Frame 8. As worn</b><span>Finery's own worn photographs. Tap one and it names the piece and its price.</span><i>Needs from Finery: the three studio portraits pinned on Instagram.</i></div>
 <section class="sec rule looks" id="looks" aria-label="As worn">
   <h2><span class="ln"><span>As worn.</span></span></h2>
   <div class="strip rv" id="strip"></div>
   <div class="cap" id="lookCap" aria-live="polite"></div>
   <div class="foot rv">
-    <p>19.3K people follow Finery on Instagram.</p>
-    <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start">
-      <div class="acts"><a class="link" href="https://www.instagram.com/finery.lk/" rel="noopener">Follow @finery.lk</a><a class="link" href="https://www.instagram.com/pendi_srilanka/" rel="noopener">Also stocked at Pendi</a></div>
-      <span class="ph">Placeholder. The three studio portraits pinned on Finery's Instagram open this strip once Finery sends the files.</span>
-    </div>
+    <div class="acts"><a class="link" href="https://www.instagram.com/finery.lk/" rel="noopener">Follow @finery.lk</a><a class="link" href="https://www.instagram.com/pendi_srilanka/" rel="noopener">Also stocked at Pendi</a></div>
+    <span class="ph">Placeholder. Three studio portraits, from Finery.</span>
   </div>
   <div class="worn2 rv">
-    <figure><figcaption><span class="nm">Double Drop Studs</span><span class="ph">Placeholder. The price and the names of the four rings, from Finery.</span></figcaption><img src="assets/c-terra1-k.webp" alt="A woman in a terracotta top wearing Finery drop studs and four gold rings" width="1100" height="1375" loading="lazy"></figure>
-    <figure><figcaption><span class="nm">Chain and bangle</span><span class="ph">Placeholder. The names and prices of the chain and the bangle, from Finery.</span></figcaption><img src="assets/c-chair.webp" alt="A woman leaning on a chair wearing a Finery gold chain and bangle" width="1100" height="1375" loading="lazy"></figure>
+    <figure><figcaption><span class="nm">Double Drop Studs</span><span class="ph">Placeholder. Price, from Finery.</span></figcaption><img src="assets/c-terra1-k.webp" alt="A woman in a terracotta top wearing Finery drop studs and four gold rings" width="1100" height="1375" loading="lazy"></figure>
+    <figure><figcaption><span class="nm">Chain and bangle</span><span class="ph">Placeholder. Names and prices, from Finery.</span></figcaption><img src="assets/c-chair.webp" alt="A woman leaning on a chair wearing a Finery gold chain and bangle" width="1100" height="1375" loading="lazy"></figure>
   </div>
 </section>
 
-<div class="slate"><b>Frame 9. Before you order</b><span>The questions a buyer asks, as rows that open. One answer is known today. The rest are marked.</span><i>Needs from Finery: delivery, returns, ways to pay and the ring sizes it makes.</i></div>
+<div class="slate"><b>Frame 9. Before you order</b><span>The questions a buyer asks, as rows that open. One answer is known today.</span><i>Needs from Finery: delivery, returns, ways to pay and ring sizes.</i></div>
 <section class="sec rule order" id="order" aria-label="Before you order">
   <div class="split">
     <div class="lead"><h2><span class="ln"><span>Before</span></span><span class="ln"><span>you order.</span></span></h2></div>
     <div class="rowsbox rv">
-      <details open><summary>What is it made of? <span class="o">Open</span><span class="c">Close</span></summary><div class="ans"><p>Stainless steel with gold plating. Finery describes its jewellery as waterproof, sweatproof, tarnish free and hypoallergenic.</p></div></details>
-      <details><summary>Delivery <span class="o">Open</span><span class="c">Close</span></summary><div class="ans"><span class="ph">Placeholder. Where Finery delivers, how long it takes and what it costs.</span></div></details>
-      <details><summary>Returns and exchanges <span class="o">Open</span><span class="c">Close</span></summary><div class="ans"><span class="ph">Placeholder. Finery's returns and exchange terms.</span></div></details>
-      <details><summary>Ways to pay <span class="o">Open</span><span class="c">Close</span></summary><div class="ans"><span class="ph">Placeholder. The payment methods Finery takes.</span></div></details>
-      <details><summary>Ring sizes <span class="o">Open</span><span class="c">Close</span></summary><div class="ans"><p>Every ring page will carry a size finder. Hold a ring you already own against the screen and read off the size.</p><span class="ph">Placeholder. The sizes Finery makes and whether the cuff rings adjust.</span></div></details>
+      <details open><summary>What is it made of? <span class="o">Open</span><span class="c">Close</span></summary><div class="ans"><p>Gold plated stainless steel. Waterproof, sweatproof, tarnish free and hypoallergenic.</p></div></details>
+      <details><summary>Delivery <span class="o">Open</span><span class="c">Close</span></summary><div class="ans"><span class="ph">Placeholder. Delivery times and cost, from Finery.</span></div></details>
+      <details><summary>Returns and exchanges <span class="o">Open</span><span class="c">Close</span></summary><div class="ans"><span class="ph">Placeholder. Returns terms, from Finery.</span></div></details>
+      <details><summary>Ways to pay <span class="o">Open</span><span class="c">Close</span></summary><div class="ans"><span class="ph">Placeholder. Ways to pay, from Finery.</span></div></details>
+      <details><summary>Ring sizes <span class="o">Open</span><span class="c">Close</span></summary><div class="ans"><span class="ph">Placeholder. Ring sizes, from Finery.</span></div></details>
     </div>
   </div>
 </section>
 
-<div class="slate"><b>Frame 10. Close and footer</b><span>One last invitation, then the links and Finery's real logo file set as wide as the page.</span><i>Needs from Finery: the WhatsApp number and an About page.</i></div>
+<div class="slate"><b>Frame 10. Close and footer</b><span>One last invitation, then the links and Finery's logo.</span><i>Needs from Finery: the WhatsApp number and an About page.</i></div>
 <section class="sec rule close" id="close" aria-label="Close">
   <div class="split">
     <div class="lead">
       <h2><span class="ln"><span>Put it on.</span></span><span class="ln"><span>Leave it on.</span></span></h2>
       <div class="acts rv"><a class="btn" href="#pieces">Shop the collection</a><a class="link" id="closeWa" target="_blank" rel="noopener">Ask us on WhatsApp</a></div>
-      <span class="ph wa rv">Placeholder. Finery's WhatsApp number is not in yet. Until it is, this opens WhatsApp with the message written and nobody chosen to send it to.</span>
+      <span class="ph wa rv">Placeholder. Finery's WhatsApp number is not in yet.</span>
     </div>
     <div class="cols rv">
       <div><b>Shop</b><a href="#pieces">Rings</a><a href="#pieces">Chains</a><a href="#pieces">Earrings</a><a href="#pieces">Bracelets</a></div>
@@ -520,7 +519,7 @@ h2{line-height:1;font-size:clamp(38px,4.7vw,80px)}
       <div><b>Find us</b><a href="https://www.instagram.com/finery.lk/" rel="noopener">Instagram</a><a href="https://www.instagram.com/pendi_srilanka/" rel="noopener">Pendi, our stockist</a><a href="#order">Before you order</a></div>
     </div>
   </div>
-  <div class="mark"><img src="assets/logo.png" alt="Finery" width="491" height="263" loading="lazy"><span class="ph">Placeholder. With a vector logo file from Finery this mark runs the full width of the page.</span></div>
+  <div class="mark"><img src="assets/logo.png" alt="Finery" width="491" height="263" loading="lazy"><span class="ph">Placeholder. Vector logo, from Finery.</span></div>
   <div class="fine"><span>Finery, Sri Lanka</span><span>Prices in Sri Lankan rupees</span></div>
 </section>
 
@@ -582,10 +581,10 @@ h2{line-height:1;font-size:clamp(38px,4.7vw,80px)}
 
   // 2. where you wear it
   var WEAR = {
-    sea:{w:'The sea.', img:'starfish', claim:'Waterproof', line:'Maria Cordova surfs down south and wanted jewellery that could handle the sea. “Finery turned out to be exactly what I was looking for.”', ids:['starfish','rope'], btn:'Shop for the sea'},
-    shower:{w:'The shower.', img:'rope', claim:'Waterproof', line:'Leave the chain on when the water runs. No taking it off at the basin and forgetting it there.', ids:['rope','dome'], btn:'Shop for the shower'},
-    gym:{w:'The gym.', img:'iris', claim:'Sweatproof', line:'Small pieces that sit close to the ear and stay out of the way of a workout.', ids:['iris','pearl'], btn:'Shop for the gym'},
-    day:{w:'Every day.', img:'sable', pic:'assets/w-orange.webp', alt:'A woman in an orange top wearing a gold chain and rings', claim:'Tarnish free', line:'Minadi Sankalpa has worn her Huggies every day for a year and a half. They have not tarnished.', ids:['sable','split','strawberry'], btn:'Shop for every day'}
+    sea:{w:'The sea.', img:'starfish', claim:'Waterproof', ids:['starfish','rope'], btn:'Shop for the sea'},
+    shower:{w:'The shower.', img:'rope', claim:'Waterproof', ids:['rope','dome'], btn:'Shop for the shower'},
+    gym:{w:'The gym.', img:'iris', claim:'Sweatproof', ids:['iris','pearl'], btn:'Shop for the gym'},
+    day:{w:'Every day.', img:'sable', pic:'assets/w-orange.webp', alt:'A woman in an orange top wearing a gold chain and rings', claim:'Tarnish free', ids:['sable','split','strawberry'], btn:'Shop for every day'}
   };
   var wearPic = $('#wearPic');
   // the four pictures wait for the hero: they are fetched once the page has loaded, so they never race her on a slow phone
@@ -595,29 +594,18 @@ h2{line-height:1;font-size:clamp(38px,4.7vw,80px)}
   function showWear(k){
     var d = WEAR[k];
     [].forEach.call(wearPic.children, function(i){ i.classList.toggle('on', i.dataset.k === k); });
-    $('#wearClaim').textContent = d.claim; $('#wearLine').textContent = d.line; $('#wearBtn').textContent = d.btn;
+    $('#wearClaim').textContent = d.claim; $('#wearBtn').textContent = d.btn;
     var ul = $('#wearRows'); ul.textContent = ''; d.ids.forEach(function(id){ ul.appendChild(row(id)); });
   }
   radios($('#wearWords'), Object.keys(WEAR).map(function(k){ return {k:k, label:WEAR[k].w, cls:'w'}; }), showWear);
   showWear('sea');
 
-  // 3. worn for: three reviews from finery.lk, words unchanged apart from house spelling
-  var REV = [
-    {k:'long', label:'Longest worn', fact:'A year and a half', sub:'Worn every day', q:'I’ve been wearing the Huggies I bought every day for a year and a half and they haven’t tarnished at all!', by:'Minadi Sankalpa'},
-    {k:'sea', label:'By the sea', fact:'By the sea', sub:'A surfer down south', q:'As someone who’s always surfing and spending time by the beach down south, I wanted jewellery that could handle the sea and daily wear. Finery turned out to be exactly what I was looking for.', by:'Maria Cordova'},
-    {k:'again', label:'Came back for more', fact:'Ordered again', sub:'Wear time not given', q:'I have ordered multiple times from Finery and each time I’m impressed by how durable and high quality the pieces are!', by:'Shanelle Rodrigo'}
-  ];
-  function showRevs(k){
-    var box = $('#revs'); box.textContent = '';
-    REV.slice().sort(function(a, b){ return (b.k === k) - (a.k === k); }).forEach(function(r, i){
-      var d = el('div', 'rev swap' + (i === 0 ? ' first' : '')); d.dataset.k = r.k;
-      var f = el('p', 'fact', r.fact); f.appendChild(el('small', '', r.sub)); d.appendChild(f);
-      var q = el('blockquote', '', '“' + r.q + '”'); q.appendChild(el('cite', '', r.by + ', Finery customer')); d.appendChild(q);
-      box.appendChild(d);
-    });
-  }
-  radios($('#sortOpts'), REV.map(function(r){ return {k:r.k, label:r.label}; }), showRevs);
-  showRevs('long');
+  // 3. reviews: Back and Next move the row one card; each goes quiet at its end of the row
+  var revs = $('#revs'), revBack = $('#revBack'), revNext = $('#revNext');
+  function revEnds(){ revBack.disabled = revs.scrollLeft < 4; revNext.disabled = revs.scrollLeft > revs.scrollWidth - revs.clientWidth - 4; }
+  function revStep(d){ var c = revs.children, w = c[1].offsetLeft - c[0].offsetLeft; revs.scrollBy({left:d * w, behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); }
+  revBack.addEventListener('click', function(){ revStep(-1); }); revNext.addEventListener('click', function(){ revStep(1); });
+  revs.addEventListener('scroll', revEnds, {passive:true}); addEventListener('resize', revEnds); revEnds();
 
   // 4. the pieces
   var cats = ['All', 'Rings', 'Chains', 'Earrings', 'Bracelets'];
@@ -653,9 +641,9 @@ h2{line-height:1;font-size:clamp(38px,4.7vw,80px)}
     document.querySelectorAll('[data-pick]').forEach(function(b){ var on = stack.indexOf(b.dataset.pick) >= 0; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.disabled = full && !on; });
     var ul = $('#stackRows'); ul.textContent = '';
     stack.forEach(function(id){ var li = el('li'); li.appendChild(el('span', 'nm', by[id].n)); li.appendChild(el('span', 'price', lkr(by[id].p))); var r = el('button', 'txt', 'Remove'); r.type = 'button'; r.setAttribute('aria-label', 'Remove ' + by[id].n); r.addEventListener('click', function(){ stack.splice(stack.indexOf(id), 1); showStack(); }); li.appendChild(r); ul.appendChild(li); });
-    if (!stack.length) { var e = el('li'); e.appendChild(el('span', 'nm', 'Nothing on the tray yet. Pick a piece to start.')); ul.appendChild(e); }
+    if (!stack.length) { var e = el('li'); e.appendChild(el('span', 'nm', 'Pick a piece to start.')); ul.appendChild(e); }
     $('#stackSum').textContent = lkr(sum);
-    $('#stackNote').textContent = full ? 'A stack holds four pieces. Remove one to add another.' : stack.length + ' of ' + MAX + ' chosen.';
+    $('#stackNote').textContent = full ? 'Four is a full stack.' : stack.length + ' of ' + MAX + ' chosen.';
     var names = stack.map(function(id){ return by[id].n; }), listed = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names.join('');
     $('#stackWa').href = wa('Hi Finery, I would like this stack: ' + listed + '. Total ' + lkr(sum) + '.');
     $('#stackAdd').disabled = !stack.length;
@@ -681,9 +669,9 @@ h2{line-height:1;font-size:clamp(38px,4.7vw,80px)}
     pk.appendChild(el('span', 'small', 'Our pick'));
     pk.appendChild(el('p', 'nm', top.n));
     pk.appendChild(el('p', 'price', lkr(top.p)));
-    pk.appendChild(el('p', 'small', top.p === max ? 'It lands on your budget to the rupee.' : 'The closest to ' + lkr(max) + ' without going over.'));
+    pk.appendChild(el('p', 'small', top.p === max ? 'Right on your budget.' : 'The closest under ' + lkr(max) + '.'));
     var b = el('button', 'btn', 'Add to bag'); b.type = 'button'; b.dataset.add = top.id; b.addEventListener('click', function(){ addToBag([top.id]); b.textContent = 'Added'; setTimeout(function(){ b.textContent = 'Add to bag'; }, 1600); }); pk.appendChild(b);
-    if (fit.length > 1) { pk.appendChild(el('span', 'small', (fit.length - 1) + ' more within budget')); var ul = el('ul', 'rows'); fit.slice(1, 4).forEach(function(x){ ul.appendChild(row(x.id)); }); pk.appendChild(ul); }
+    if (fit.length > 1) { pk.appendChild(el('span', 'small', (fit.length - 1) + ' more within budget')); var ul = el('ul', 'rows'); fit.slice(1, 3).forEach(function(x){ ul.appendChild(row(x.id)); }); pk.appendChild(ul); }
     out.appendChild(pk);
   }
   var pickKind = radios($('#giftKind'), ['Earrings', 'Rings', 'Chains', 'Bracelets', 'Anything'].map(function(c){ return {k:c, label:c}; }), function(k){ kind = k; showGift(); });
